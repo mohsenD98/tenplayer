@@ -68,6 +68,8 @@ Thumbs.db
 
 # Binaries
 # --------
+/build
+*.user
 *.dll
 *.exe
 
