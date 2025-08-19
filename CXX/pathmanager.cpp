@@ -36,16 +36,16 @@ QString PathManager::urlToPath(const QString &url)
 
 void PathManager::filterFiles(QStringList &files)
 {
-    QStringList list;
+    QStringList out;
 
-    for (const QString &S : m_sft)
-    {
-        QRegularExpression rx = QRegularExpression::fromWildcard(S);
-        list << files.filter(rx);
+    for (const QString &f : files) {
+        QString name = QFileInfo(f).fileName();
+        if (QDir::match(m_sft, name))
+            out << f;
     }
 
-    list.removeDuplicates();
-    files = list;
+    out.removeDuplicates();
+    files = out;
 }
 
 PathManager::PathManager(QObject *parent) : QObject(parent)
@@ -105,7 +105,9 @@ QStringList PathManager::addFiles(QStringList files)
 {
     for (QString &file : files) file = urlToPath(file);
 
+    qDebug() << "M" << files;
     filterFiles(files);
+    qDebug() << "N" << files;
 
     for (const QString &S : m_files)
     {
