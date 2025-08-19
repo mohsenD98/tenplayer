@@ -9,7 +9,7 @@ DelegateModel {
 	signal menuRequested(real x, real y, int index)
 
 	delegate: ListDelegate {
-		width: parent.width
+        width: ListView.view.width
 		model: [titleRole, artistRole, albumRole]
 		image: artworkRole ? "file://" + artworkRole:"qrc:/Images/Note.png"
 
