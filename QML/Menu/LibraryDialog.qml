@@ -25,10 +25,8 @@ Popup {
 			title: "Directories"
 			model: PathManager.dirs
 
-			onAddClicked: {
-				fileDialog.selectFolder = true
-				fileDialog.selectMultiple = false
-				fileDialog.open()
+      onAddClicked: {
+        folderDialog.open()
 			}
 
 			onRemoveClicked: PathManager.removeDir(index)
@@ -47,8 +45,6 @@ Popup {
 			model: PathManager.files
 
 			onAddClicked: {
-				fileDialog.selectFolder = false
-				fileDialog.selectMultiple = true
 				fileDialog.open()
 			}
 
