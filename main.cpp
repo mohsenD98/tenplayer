@@ -4,9 +4,9 @@
 #include <QScreen>
 #include <QtQuickControls2/QQuickStyle>
 
-#include <CXX/coloralt.h>
-#include <CXX/colorextractor.h>
-#include <CXX/mainmanager.h>
+#include "CXX/coloralt.h"
+#include "CXX/colorextractor.h"
+#include "CXX/mainmanager.h"
 
 // TODO supporting all files tag data and for artworks: mp3, ogg, flac, m4a,
 // wav. is this enough?
