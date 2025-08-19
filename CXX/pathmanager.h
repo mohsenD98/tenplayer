@@ -5,7 +5,7 @@
 #include <QDir>
 #include <QDirIterator>
 #include <QObject>
-#include <QRegExp>
+#include <QRegularExpression>
 #include <QStringList>
 #include <QUrl>
 

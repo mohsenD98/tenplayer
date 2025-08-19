@@ -40,8 +40,7 @@ void PathManager::filterFiles(QStringList &files)
 
     for (const QString &S : m_sft)
     {
-        QRegExp rx(S);
-        rx.setPatternSyntax(QRegExp::Wildcard);
+        QRegularExpression rx = QRegularExpression::fromWildcard(S);
         list << files.filter(rx);
     }
 
