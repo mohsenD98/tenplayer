@@ -5,6 +5,10 @@ project(TenPlayer LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
 find_package(Qt6 REQUIRED COMPONENTS
     Core
     Quick
@@ -35,6 +39,9 @@ set(SOURCES
     CXX/mediaplayer.cpp
     CXX/coloralt.cpp
     CXX/colorextractor.cpp
+    CXX/qmediaplaylist.cpp
+    CXX/qmediaplaylist_p.cpp
+    CXX/qplaylistfileparser.cpp
 )
 
 set(HEADERS
@@ -59,6 +66,9 @@ set(HEADERS
     CXX/mediaplayer.h
     CXX/coloralt.h
     CXX/colorextractor.h
+    CXX/qmediaplaylist.h
+    CXX/qmediaplaylist_p.h
+    CXX/qplaylistfileparser.h
 )
 
 qt_add_resources(RESOURCES qml.qrc)
