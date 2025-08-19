@@ -4,7 +4,7 @@
 #include "loader.h"
 #include "mediaplayer.h"
 
-#include <QMediaPlaylist>
+#include "qmediaplaylist.h"
 
 class QueueLoader : public Loader
 {

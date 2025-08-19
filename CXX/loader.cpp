@@ -101,13 +101,13 @@ QStandardItem *Loader::recordToItem(const QSqlRecord &record)
 }
 
 void Loader::sortItemList(std::initializer_list<int> roles,
-						  QList<QStandardItem *> &items)
+                          QList<QStandardItem *> &items)
 {
-	for (auto role : roles)
-		std::sort(items.begin(), items.end(),
-				  [&role](QStandardItem *I1, QStandardItem *I2) {
-					  return I1->data(role) < I2->data(role);
-				  });
+    for (auto role : roles)
+        std::sort(items.begin(), items.end(),
+                  [&role](QStandardItem *I1, QStandardItem *I2) {
+                      return QVariant::compare(I1->data(role), I2->data(role)) < 0;
+                  });
 }
 
 void Loader::sortTrackList(QList<QStandardItem *> &items)

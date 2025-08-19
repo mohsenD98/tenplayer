@@ -3,6 +3,9 @@
 
 MediaPlayer::MediaPlayer(QObject *parent) : QMediaPlayer(parent)
 {
+    m_audioOutput = new QAudioOutput(this);
+    setAudioOutput(m_audioOutput);
+
 	read();
 	connect(this, &MediaPlayer::positionChanged, this, &MediaPlayer::positionStringChanged);
 	connect(this, &MediaPlayer::durationChanged, this, &MediaPlayer::durationStringChanged);
@@ -55,15 +58,17 @@ QString MediaPlayer::positionString() const
 
 void MediaPlayer::setRealVolume(int realVolume)
 {
-	if (m_realVolume == realVolume) return;
+    if (m_realVolume == realVolume) return;
 
-	m_realVolume = realVolume;
-	emit realVolumeChanged(m_realVolume);
+    m_realVolume = realVolume;
+    emit realVolumeChanged(m_realVolume);
 
-	auto value = QAudio::convertVolume(realVolume / qreal(100.0),
-									   QAudio::LogarithmicVolumeScale,
-									   QAudio::LinearVolumeScale);
+    auto value = QAudio::convertVolume(realVolume / qreal(100.0),
+                                       QAudio::LogarithmicVolumeScale,
+                                       QAudio::LinearVolumeScale);
 
-	setVolume(qRound(value * 100));
-	save();
+    if (m_audioOutput)
+        m_audioOutput->setVolume(value);
+
+    save();
 }

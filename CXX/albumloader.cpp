@@ -39,9 +39,9 @@ void AlbumLoader::load()
         QString albumArtist = Query->value(1).toString();
 
         auto genreList =
-            Query->value(2).toString().split(',', QString::SkipEmptyParts);
+            Query->value(2).toString().split(',', Qt::SkipEmptyParts);
         auto yearList =
-            Query->value(2).toString().split(',', QString::SkipEmptyParts);
+            Query->value(2).toString().split(',', Qt::SkipEmptyParts);
 
         auto genre = genreList.isEmpty() ? "" : genreList.first();
         auto year = yearList.isEmpty() ? "" : yearList.first();

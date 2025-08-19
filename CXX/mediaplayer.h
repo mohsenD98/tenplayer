@@ -3,6 +3,7 @@
 
 #include <QMediaPlayer>
 #include <QSettings>
+#include <QAudioOutput>
 
 class MediaPlayer : public QMediaPlayer {
   Q_OBJECT
@@ -14,6 +15,7 @@ class MediaPlayer : public QMediaPlayer {
   Q_PROPERTY(QString positionString READ positionString NOTIFY positionStringChanged)
 
   int m_realVolume;
+  QAudioOutput *m_audioOutput;
 
 private slots:
   void save();
