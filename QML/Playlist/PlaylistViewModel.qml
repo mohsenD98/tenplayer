@@ -13,7 +13,7 @@ DelegateModel {
 		model: [titleRole]
 		image: artworkRole ? "file://"+artworkRole:"qrc:/Images/Note.png"
 
-		onMenuRequested: vdmodel.menuRequested(xx+x, yy+y, index)
+        onMenuRequested: (xx, yy) => vdmodel.menuRequested(xx+x, yy+y, index)
 
 		onClicked: {
 			MainManager.loaderClicked(consts.playlistLoader, index)

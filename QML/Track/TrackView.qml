@@ -15,7 +15,7 @@ GridView {
 	cellHeight: (isAlbumType ? 48:80) + 20
 
 	model: TrackViewModel {
-		onMenuRequested: {
+        onMenuRequested: (x, y, index) => {
 			menu.x = x-view.contentX
 			menu.y = y-view.contentY
 			menu.currentInd = index

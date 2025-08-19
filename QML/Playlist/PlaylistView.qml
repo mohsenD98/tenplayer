@@ -19,7 +19,7 @@ SectionGridView {
 	}
 
 	model: PlaylistViewModel {
-		onMenuRequested: {
+        onMenuRequested: (x, y, index) => {
 			menu.x = x-view.contentX
 			menu.y = y-view.contentY
 			menu.currentInd = index

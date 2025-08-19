@@ -26,7 +26,7 @@ E.GridDelegate {
 		propagateComposedEvents: true
 		acceptedButtons: Qt.LeftButton | Qt.RightButton
 
-		onPressed: {
+        onPressed: (mouse) => {
 			if (pressedButtons & Qt.RightButton)
 				menuRequested(mouseX, mouseY)
 

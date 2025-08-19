@@ -17,7 +17,7 @@ DelegateModel {
 		contentItem.implicitHeight: 80
 		playingNow: ActiveInfo.idInfo == idRole
 
-		onMenuRequested: vdmodel.menuRequested(xx+x, yy+y, index)
+        onMenuRequested: (xx , yy) => vdmodel.menuRequested(xx+x, yy+y, index)
 		onClicked: MainManager.loaderClicked(consts.songLoader, index)
 	}
 }

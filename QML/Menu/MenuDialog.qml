@@ -17,7 +17,7 @@ Popup {
 		id: mv
 		expand: popup.visible
 
-		onItemClicked: {
+    onItemClicked: (index) => {
 			popup.close()
 
 			if (index == 0)

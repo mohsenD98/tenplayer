@@ -13,7 +13,8 @@ RowLayout {
 		implicitWidth: width
 		Layout.leftMargin: 10
 		Layout.fillWidth: true
-		placeholderText: "Enter Title, Album Or Artist To Search"
+        Layout.maximumHeight: 35
+        placeholderText: "Enter Title, Album Or Artist To Search"
 
 		onTextChanged: MainManager.search(text)
 	}

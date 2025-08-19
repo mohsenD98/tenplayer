@@ -11,7 +11,7 @@ SectionGridView {
 	cellHeight: 100
 
 	model: SongViewModel {
-		onMenuRequested: {
+        onMenuRequested: (x, y, index) => {
 			menu.x = x-view.contentX
 			menu.y = y-view.contentY
 			menu.currentInd = index

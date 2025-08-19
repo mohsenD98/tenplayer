@@ -81,7 +81,7 @@ Popup {
 			model: modelBackground
 			topText: "Select Background Color"
 
-			onClicked: {
+            onClicked: (c) => {
 				selectedBackground = c
 				swipe.currentIndex = 1
 
