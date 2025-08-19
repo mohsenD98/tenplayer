@@ -1,4 +1,4 @@
-import QtQuick 2.10
+import QtQuick 
 
 Item {
 	property color accentAlt: theme.accent == theme.background ? theme.primary:theme.accent

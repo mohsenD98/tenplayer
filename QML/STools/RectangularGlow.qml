@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick
 
 /*
    A cross-graphics API implementation of QtGraphicalEffects' RectangularGlow.

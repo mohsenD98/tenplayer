@@ -1,8 +1,9 @@
-import QtQuick 2.10
-import QtQuick.Layouts 1.3
-import QtQuick.Controls 2.3
-import QtQuick.Dialogs 1.2
-import QtGraphicalEffects 1.0
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import QtQuick.Dialogs
+import Qt5Compat.GraphicalEffects
+import QtCore
 
 import "../Bars"
 import "../Menu"
@@ -35,15 +36,21 @@ Page {
 		id: aboutDialog
 	}
 
+    FolderDialog {
+        id: folderDialog
+        currentFolder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
+        onAccepted: {
+          PathManager.addDir(folderDialog.currentFolder.toString())
+        }
+    }
+
 	FileDialog {
 		id: fileDialog
+        fileMode: FileDialog.OpenFiles
 
 		onAccepted: {
-			if (selectFolder) PathManager.addDir(folder)
-			else {
-				if (fileUrls.length == 1) PathManager.addFiles([fileUrls])
-				else PathManager.addFiles(fileUrls)
-			}
+            console.log(selectedFiles)
+            PathManager.addFiles(selectedFiles)
 		}
 	}
 

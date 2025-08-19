@@ -1,6 +1,6 @@
-import QtQuick 2.10
-import QtQuick.Layouts 1.3
-import QtQuick.Controls 2.3
+import QtQuick 
+import QtQuick.Layouts
+import QtQuick.Controls
 
 import "../Tools"
 
@@ -120,6 +120,6 @@ ToolBar {
 
 	Connections {
 		target: ActiveInfo
-		onShowMessage: showMessage(value)
+    function onShowMessage(value) { showMessage(value) }
 	}
 }

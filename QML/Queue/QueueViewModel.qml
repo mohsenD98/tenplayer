@@ -1,8 +1,8 @@
-import QtQuick 2.10
+import QtQuick 
 import "../Tools"
 import ".."
 
-VisualDataModel {
+DelegateModel {
 	id: vdmodel
 	model: QueueModel
 

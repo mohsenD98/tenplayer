@@ -1,8 +1,8 @@
-import QtQuick 2.10
-import QtQuick.Controls 2.3
-import QtQuick.Controls.Material 2.3
-import ColorExtractor 1.0
-import Qt.labs.settings 1.0
+import QtQuick 
+import QtQuick.Controls
+import QtQuick.Controls.Material
+import ColorExtractor
+import QtCore
 
 import "Main"
 import "Min"
@@ -80,8 +80,10 @@ ApplicationWindow {
 	Connections {
 		target: ActiveInfo
 
-		onRowChanged: if (appSettings.backgroundFromArtwork && ActiveInfo.artworkInfo)
+    function onRowChanged() {
+      if (appSettings.backgroundFromArtwork && ActiveInfo.artworkInfo)
 								colorExtractor.extractImage(ActiveInfo.artworkInfo)
+    }
 	}
 
 	ColorExtractor {

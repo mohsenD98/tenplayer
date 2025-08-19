@@ -1,7 +1,7 @@
-import QtQuick 2.10
+import QtQuick 
 import "../Tools"
 
-VisualDataModel {
+DelegateModel {
 	id: vdmodel
 	property bool modelType // true: added, false: played
 	model: modelType ? RecentlyAddedModel:RecentlyPlayedModel

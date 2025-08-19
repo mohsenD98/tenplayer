@@ -1,7 +1,7 @@
-import QtQuick 2.10
+import QtQuick 
 import "../Tools"
 
-VisualDataModel {
+DelegateModel {
 	id: vdmodel
 	model: ArtistModel
 
